@@ -1,0 +1,41 @@
+# Démarre une base prête à l'emploi : schéma + données chargés au premier démarrage.
+#
+#   PostgreSQL (par défaut) : docker compose up -d postgres
+#   MySQL                   : docker compose up -d mysql
+#
+# Pour repartir d'une base vide : docker compose down -v
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: biblio-postgres
+    environment:
+      POSTGRES_DB: biblio_l3
+      POSTGRES_USER: biblio
+      POSTGRES_PASSWORD: biblio
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./sql/schema-postgres.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+      - pg-data:/var/lib/postgresql/data
+
+  mysql:
+    image: mysql:8.4
+    container_name: biblio-mysql
+    environment:
+      MYSQL_DATABASE: biblio_l3
+      MYSQL_USER: biblio
+      MYSQL_PASSWORD: biblio
+      MYSQL_ROOT_PASSWORD: root
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./sql/schema-mysql.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  pg-data:
+  mysql-data:
