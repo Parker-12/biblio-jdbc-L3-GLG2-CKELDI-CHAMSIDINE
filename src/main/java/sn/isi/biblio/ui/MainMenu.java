@@ -4,6 +4,7 @@ import sn.isi.biblio.service.AuthorService;
 import sn.isi.biblio.service.BookService;
 import sn.isi.biblio.service.CategoryService;
 import sn.isi.biblio.service.LoanService;
+import sn.isi.biblio.service.StatsService;
 import sn.isi.biblio.service.StudentService;
 
 import java.util.List;
@@ -31,7 +32,7 @@ public class MainMenu extends Menu {
         this.bookMenu = new BookMenu(console, bookService, categoryService, authorService);
         this.studentMenu = new StudentMenu(console, studentService);
         this.loanMenu = new LoanMenu(console, loanService, studentService, bookService);
-        this.statsMenu = new StatsMenu(console);
+        this.statsMenu = new StatsMenu(console, new StatsService());
     }
 
     @Override
