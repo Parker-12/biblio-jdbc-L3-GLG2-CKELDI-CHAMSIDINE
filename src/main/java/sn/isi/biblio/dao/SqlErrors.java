@@ -21,7 +21,7 @@ final class SqlErrors {
             return new DaoException(action + " : cette valeur existe déjà (doublon).", e);
         }
         if ("23503".equals(state) || ("23000".equals(state) && (code == 1451 || code == 1452))) {
-            return new DaoException(action + " : des données liées existent ou sont introuvables.", e);
+            return new DaoException(action + " : l'élément est lié à d'autres données (livres, emprunts...) ou introuvable.", e);
         }
         if ("23514".equals(state) || code == 3819) {
             return new DaoException(action + " : une valeur n'est pas autorisée "
