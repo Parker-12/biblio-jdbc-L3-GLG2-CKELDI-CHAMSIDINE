@@ -24,8 +24,8 @@ final class SqlErrors {
             return new DaoException(action + " : des données liées existent ou sont introuvables.", e);
         }
         if ("23514".equals(state) || code == 3819) {
-            return new DaoException(action + " : une contrainte de données n'est pas respectée "
-                    + "(nombre d'exemplaires, pages...).", e);
+            return new DaoException(action + " : une valeur n'est pas autorisée "
+                    + "(niveau, exemplaires, pages...).", e);
         }
         return new DaoException(action + " : erreur d'accès à la base de données.", e);
     }
