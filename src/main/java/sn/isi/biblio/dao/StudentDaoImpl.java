@@ -134,4 +134,17 @@ public class StudentDaoImpl implements StudentDao {
             throw SqlErrors.wrap("Suppression de l'étudiant", e);
         }
     }
+
+    // Utilise la Connection de l'appelant (sa transaction) : elle n'est donc PAS fermée ici.
+    @Override
+    public Optional<Student> findByIdForUpdate(Connection cnx, int id) {
+        try (PreparedStatement ps = cnx.prepareStatement(COLUMNS + "WHERE id = ? FOR UPDATE")) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? Optional.of(mapRow(rs)) : Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw SqlErrors.wrap("Lecture de l'étudiant", e);
+        }
+    }
 }
